@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_m"]
+[ext_resource type="Script" path="res://scripts/ui/tv.gd" id="2_tv"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="3_h"]
+[ext_resource type="Script" path="res://scripts/ui/dialogo.gd" id="4_d"]
+[ext_resource type="Script" path="res://scripts/ui/fade.gd" id="5_f"]
+[ext_resource type="Shader" path="res://scripts/ui/crt.gdshader" id="6_s"]
+
+[sub_resource type="ShaderMaterial" id="crt_mat"]
+shader = ExtResource("6_s")
+shader_parameter/encendido = 0.0
+shader_parameter/estatica = 0.0
+shader_parameter/lineas = 0.16
+
+[sub_resource type="StyleBoxFlat" id="btn_normal"]
+bg_color = Color(0.98, 0.9, 0.05, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1, 0.08, 0.05, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="btn_hover"]
+bg_color = Color(1, 0.96, 0.4, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1, 0.08, 0.05, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="btn_pressed"]
+bg_color = Color(0.8, 0.7, 0.0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1, 0.08, 0.05, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+script = ExtResource("1_m")
+
+[node name="TV" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+script = ExtResource("2_tv")
+
+[node name="Pantalla" type="SubViewportContainer" parent="."]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 90.0
+offset_right = 710.0
+offset_bottom = 450.0
+scale = Vector2(1.5, 1.5)
+mouse_filter = 2
+
+[node name="SubViewport" type="SubViewport" parent="Pantalla"]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="Escena" type="Node" parent="Pantalla/SubViewport"]
+
+[node name="HUD" type="CanvasLayer" parent="Pantalla/SubViewport"]
+script = ExtResource("3_h")
+
+[node name="Dialogo" type="CanvasLayer" parent="Pantalla/SubViewport"]
+script = ExtResource("4_d")
+
+[node name="Fade" type="CanvasLayer" parent="Pantalla/SubViewport"]
+script = ExtResource("5_f")
+
+[node name="CRT" type="ColorRect" parent="."]
+material = SubResource("crt_mat")
+layout_mode = 0
+offset_left = 70.0
+offset_top = 90.0
+offset_right = 1030.0
+offset_bottom = 630.0
+mouse_filter = 2
+
+[node name="Iniciar" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1122.0
+offset_top = 58.0
+offset_right = 1242.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(0.1, 0.08, 0.05, 1)
+theme_override_colors/font_hover_color = Color(0.1, 0.08, 0.05, 1)
+theme_override_colors/font_pressed_color = Color(0.1, 0.08, 0.05, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("btn_normal")
+theme_override_styles/hover = SubResource("btn_hover")
+theme_override_styles/pressed = SubResource("btn_pressed")
+text = "INICIAR"
+
+[node name="Volumen" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1152.0
+offset_top = 195.0
+offset_right = 1212.0
+offset_bottom = 255.0
+tooltip_text = "Volumen"
+focus_mode = 0
+flat = true
+
+[node name="Controles" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1110.0
+offset_top = 478.0
+offset_right = 1236.0
+offset_bottom = 668.0
+theme_override_colors/font_color = Color(0.2, 0.13, 0.08, 1)
+theme_override_font_sizes/font_size = 11
+text = "CONTROLES
+
+Mover:
+Flechas / WASD
+Sigilo: Shift
+Acción / avanzar:
+Enter · Espacio · Z
+Volver: Esc · X
+Pantalla completa:
+F11"
+horizontal_alignment = 1

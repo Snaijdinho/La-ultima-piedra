@@ -1,0 +1,168 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_s"]
+[ext_resource type="Shader" path="res://scripts/ui/contorno.gdshader" id="4_c"]
+[ext_resource type="Texture2D" path="res://resources/cantuna.png" id="5_c"]
+
+[sub_resource type="ShaderMaterial" id="contorno"]
+shader = ExtResource("4_c")
+
+[sub_resource type="AtlasTexture" id="c_abajo_0"]
+atlas = ExtResource("5_c")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="c_abajo_1"]
+atlas = ExtResource("5_c")
+region = Rect2(16, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="c_abajo_2"]
+atlas = ExtResource("5_c")
+region = Rect2(32, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="c_abajo_3"]
+atlas = ExtResource("5_c")
+region = Rect2(48, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="c_abajo_4"]
+atlas = ExtResource("5_c")
+region = Rect2(64, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="c_arriba_0"]
+atlas = ExtResource("5_c")
+region = Rect2(0, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="c_arriba_1"]
+atlas = ExtResource("5_c")
+region = Rect2(16, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="c_arriba_2"]
+atlas = ExtResource("5_c")
+region = Rect2(32, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="c_arriba_3"]
+atlas = ExtResource("5_c")
+region = Rect2(48, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="c_arriba_4"]
+atlas = ExtResource("5_c")
+region = Rect2(64, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="c_lado_0"]
+atlas = ExtResource("5_c")
+region = Rect2(0, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="c_lado_1"]
+atlas = ExtResource("5_c")
+region = Rect2(16, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="c_lado_2"]
+atlas = ExtResource("5_c")
+region = Rect2(32, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="c_lado_3"]
+atlas = ExtResource("5_c")
+region = Rect2(48, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="c_lado_4"]
+atlas = ExtResource("5_c")
+region = Rect2(64, 48, 16, 24)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("c_abajo_0")}],
+"loop": true,
+"name": &"quieto_abajo",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("c_abajo_1")}, {"duration": 1.0, "texture": SubResource("c_abajo_2")}, {"duration": 1.0, "texture": SubResource("c_abajo_3")}, {"duration": 1.0, "texture": SubResource("c_abajo_4")}],
+"loop": true,
+"name": &"caminar_abajo",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("c_arriba_0")}],
+"loop": true,
+"name": &"quieto_arriba",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("c_arriba_1")}, {"duration": 1.0, "texture": SubResource("c_arriba_2")}, {"duration": 1.0, "texture": SubResource("c_arriba_3")}, {"duration": 1.0, "texture": SubResource("c_arriba_4")}],
+"loop": true,
+"name": &"caminar_arriba",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("c_lado_0")}],
+"loop": true,
+"name": &"quieto_lado",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("c_lado_1")}, {"duration": 1.0, "texture": SubResource("c_lado_2")}, {"duration": 1.0, "texture": SubResource("c_lado_3")}, {"duration": 1.0, "texture": SubResource("c_lado_4")}],
+"loop": true,
+"name": &"caminar_lado",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="cuerpo"]
+radius = 4.0
+height = 10.0
+
+[sub_resource type="CircleShape2D" id="alcance"]
+radius = 16.0
+
+[sub_resource type="Gradient" id="grad"]
+colors = PackedColorArray(1, 0.85, 0.6, 1, 1, 0.7, 0.4, 0)
+
+[sub_resource type="GradientTexture2D" id="luz_tex"]
+gradient = SubResource("grad")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="grad_sombra"]
+colors = PackedColorArray(0, 0, 0, 0.45, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="sombra_tex"]
+gradient = SubResource("grad_sombra")
+width = 16
+height = 6
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Jugador" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_s")
+
+[node name="Sombra" type="Sprite2D" parent="."]
+position = Vector2(0, 7)
+texture = SubResource("sombra_tex")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("contorno")
+offset = Vector2(0, -4)
+sprite_frames = SubResource("frames")
+animation = &"quieto_abajo"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("cuerpo")
+
+[node name="Detector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector"]
+shape = SubResource("alcance")
+
+[node name="Luz" type="PointLight2D" parent="."]
+enabled = false
+color = Color(1, 0.8, 0.55, 1)
+energy = 1.1
+texture = SubResource("luz_tex")
+texture_scale = 1.6
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
